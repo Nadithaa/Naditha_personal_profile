@@ -141,6 +141,33 @@ export interface AboutSectionData {
   }[];
 }
 
+export interface YouTubeVideoItem {
+  id: string;
+  title: string;
+  thumbnail: string;
+  summary?: string;
+}
+
+export interface YouTubeChannelConfig {
+  channelName: string;
+  handle: string;
+  channelId: string;
+  uploadsPlaylistId: string;
+  channelUrl: string;
+  avatarUrl: string;
+  tagline: string;
+  videos: YouTubeVideoItem[];
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  badgeImage: string;
+  accentColor: string;
+}
+
 export interface ProfileConfig {
   name: string;
   roleTitle: string;
@@ -149,10 +176,14 @@ export interface ProfileConfig {
   email: string;
   github: string;
   linkedin: string;
+  youtube?: string;
+  youtubeHandle?: string;
+  youtubeChannel?: YouTubeChannelConfig;
   heroHeadline: string;
   heroSubheadline: string;
   ctaText: string;
   about: AboutSectionData;
+  certifications?: CertificationItem[];
   taglineRevealLines: string[];
   metrics: MetricStat[];
   expertiseStack?: ExpertiseStackCard[];

@@ -6,6 +6,7 @@ import { AboutMe } from './components/sections/AboutMe';
 import { MetricsStrip } from './components/sections/MetricsStrip';
 import { TaglineReveal } from './components/sections/TaglineReveal';
 import { DomainsShowcase } from './components/sections/DomainsShowcase';
+import { YouTubeShowcase } from './components/sections/YouTubeShowcase';
 import { HobbyLabSlideshow } from './components/sections/HobbyLabSlideshow';
 import { SkillsMatrix } from './components/sections/SkillsMatrix';
 import { FAQSection } from './components/sections/FAQSection';
@@ -141,7 +142,10 @@ export const App: React.FC = () => {
         {/* 5. Personal Projects & Hands On Work */}
         <DomainsShowcase onSelectProject={(project) => setSelectedProject(project)} />
 
-        {/* 6. Hobby Projects, Cloud Academy & Hardware Lab (Creative Slideshow) */}
+        {/* 6. Dedicated YouTube Channel Player — IT Crow (@ITCrow-h6h) */}
+        <YouTubeShowcase />
+
+        {/* 7. Hobby Projects & Hardware Lab (Separate from YouTube) */}
         <HobbyLabSlideshow
           onOpenArticle={(post) => setSelectedPost(post)}
           onOpenBlogPage={() => {

@@ -97,10 +97,11 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
               <div><span className="text-[#00f0ff] font-semibold">blog</span> - List published engineering field notes &amp; runbooks</div>
               <div><span className="text-[#00f0ff] font-semibold">article &lt;n&gt;</span> - Open article by index (e.g. `article 1`)</div>
               <div><span className="text-[#00f0ff] font-semibold">skills</span> - Print cloud, networking &amp; kernel skill matrix</div>
+              <div><span className="text-[#00f0ff] font-semibold">certs</span> - List verified cloud &amp; AI certifications</div>
               <div><span className="text-[#00f0ff] font-semibold">uptime</span> - Query infrastructure availability &amp; SLA stats</div>
               <div><span className="text-[#00f0ff] font-semibold">ping &lt;host&gt;</span> - Run ICMP latency probe (e.g. `ping aws`)</div>
               <div><span className="text-[#00f0ff] font-semibold">whoami</span> - Display current user context</div>
-              <div><span className="text-[#00f0ff] font-semibold">contact</span> - Output direct email, LinkedIn, and GitHub links</div>
+              <div><span className="text-[#00f0ff] font-semibold">contact</span> - Output email, LinkedIn, GitHub, and YouTube links</div>
               <div><span className="text-[#00f0ff] font-semibold">clear</span> - Clear terminal buffer</div>
               <div><span className="text-[#00f0ff] font-semibold">exit</span> - Terminate shell session</div>
             </div>
@@ -122,14 +123,14 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs border-t border-white/10 pt-2 text-[#A1A1A1]">
               <div><span className="text-white font-semibold">Operator:</span> {portfolioConfig.name}</div>
               <div><span className="text-white font-semibold">Role:</span> {portfolioConfig.roleTitle}</div>
-              <div><span className="text-white font-semibold">OS Host:</span> Ubuntu 22.04 LTS / Windows Server 2022</div>
-              <div><span className="text-white font-semibold">Hypervisor:</span> Hyper-V Failover Cluster &amp; Proxmox VE</div>
-              <div><span className="text-white font-semibold">Compute:</span> 3-Node Supermicro / 150+ Production VMs</div>
-              <div><span className="text-white font-semibold">Interconnect:</span> Mellanox 25GbE RoCEv2 RDMA Fabric</div>
-              <div><span className="text-white font-semibold">Cloud Mesh:</span> AWS (Control Tower, ECS, DMS), Azure, OCI</div>
-              <div><span className="text-white font-semibold">Network:</span> OPNsense Hardware Appliance, WireGuard Mesh</div>
-              <div><span className="text-white font-semibold">IoT Hardware:</span> Custom ESP32 PCB with LiPo &amp; TVS Diodes</div>
-              <div><span className="text-white font-semibold">Availability:</span> 99.98% SLA across production workloads</div>
+              <div><span className="text-white font-semibold">OS Stack:</span> Linux / Windows Server (AD DS, DC, GPO)</div>
+              <div><span className="text-white font-semibold">Hypervisor:</span> Windows Hyper-V (150+ Production VMs)</div>
+              <div><span className="text-white font-semibold">Cloud Mesh:</span> AWS (VPC, Security Hub), Azure, Oracle Cloud</div>
+              <div><span className="text-white font-semibold">Containers:</span> Kubernetes Pod Management &amp; Docker</div>
+              <div><span className="text-white font-semibold">Security:</span> SonicWall (NAT/ACL/VPN), Rapid7 &amp; OSSIM SIEM</div>
+              <div><span className="text-white font-semibold">Identity:</span> Microsoft Entra ID &amp; SSO (SAML/OIDC)</div>
+              <div><span className="text-white font-semibold">Monitoring:</span> PRTG Network Monitor (On-Prem &amp; Cloud)</div>
+              <div><span className="text-white font-semibold">Docs / Audit:</span> Confluence Versioning &amp; SOC 2 Controls</div>
             </div>
           </div>
         );
@@ -237,13 +238,36 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
         );
         break;
 
+      case 'certs':
+      case 'certifications': {
+        const certs = portfolioConfig.certifications || [];
+        output = (
+          <div className="space-y-2 text-xs font-mono">
+            <div className="text-[#00f0ff] font-bold">VERIFIED CERTIFICATIONS:</div>
+            <div className="space-y-2">
+              {certs.map((cert) => (
+                <div key={cert.id} className="bg-white/5 p-2 rounded border border-white/5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-white font-semibold">{cert.title}</span>
+                    <span className="text-[#00f0ff] text-[10px]">{cert.date}</span>
+                  </div>
+                  <div className="text-[#888888] text-[11px]">{cert.issuer}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+        break;
+      }
+
       case 'uptime':
         output = (
           <div className="space-y-1 text-xs font-mono text-[#4ADE80]">
             <div>● System Status: OPERATIONAL</div>
-            <div className="text-[#EDEDED]">Production SLA: 99.98% across 150+ VMs</div>
-            <div className="text-[#EDEDED]">Active WireGuard Mesh Links: 18+ Tunnels (0 packet loss)</div>
-            <div className="text-[#EDEDED]">Ransomware RPO Target: &lt; 15 min via Immutable XFS</div>
+            <div className="text-[#EDEDED]">Managed Fleet: 150+ Production Windows &amp; Linux VMs</div>
+            <div className="text-[#EDEDED]">Cloud Platforms: AWS, Microsoft Azure, Oracle Cloud (OCI)</div>
+            <div className="text-[#EDEDED]">Monitoring: PRTG Network Monitor (On-Prem &amp; Cloud)</div>
+            <div className="text-[#EDEDED]">Security &amp; Audit: Rapid7 / OSSIM SIEM + SOC 2 Best Practices</div>
           </div>
         );
         break;
@@ -279,6 +303,9 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
             <div>Email: <a href={`mailto:${portfolioConfig.email}`} className="text-white underline hover:text-[#00f0ff]">{portfolioConfig.email}</a></div>
             <div>GitHub: <a href={portfolioConfig.github} target="_blank" rel="noreferrer" className="text-white underline hover:text-[#00f0ff]">{portfolioConfig.github}</a></div>
             <div>LinkedIn: <a href={portfolioConfig.linkedin} target="_blank" rel="noreferrer" className="text-white underline hover:text-[#00f0ff]">{portfolioConfig.linkedin}</a></div>
+            {portfolioConfig.youtube && (
+              <div>YouTube: <a href={portfolioConfig.youtube} target="_blank" rel="noreferrer" className="text-white underline hover:text-[#00f0ff]">{portfolioConfig.youtube} ({portfolioConfig.youtubeHandle || '@ITCrow-h6h'})</a></div>
+            )}
             <button
               onClick={() => {
                 navigator.clipboard.writeText(portfolioConfig.email);

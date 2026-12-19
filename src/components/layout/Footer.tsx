@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUp, Mail } from 'lucide-react';
 import { portfolioConfig } from '../../data/portfolio.config';
-import { GithubIcon, LinkedinIcon } from '../ui/Icons';
+import { GithubIcon, LinkedinIcon, YoutubeIcon } from '../ui/Icons';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -47,6 +47,17 @@ export const Footer: React.FC = () => {
               >
                 <LinkedinIcon className="w-4 h-4" />
               </a>
+              {portfolioConfig.youtube && (
+                <a
+                  href={portfolioConfig.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube channel"
+                  className="p-50 rounded-lg text-[#888888] hover:text-[#FF4E45] hover:bg-surface-800 transition-colors focus:ring-2 focus:ring-white focus:outline-none"
+                >
+                  <YoutubeIcon className="w-4 h-4" />
+                </a>
+              )}
               <a
                 href={`mailto:${portfolioConfig.email}`}
                 aria-label="Send direct email"
@@ -65,27 +76,27 @@ export const Footer: React.FC = () => {
             <ul className="space-y-50 body-6">
               <li>
                 <a href="#projects" className="hover:text-white transition-colors">
-                  AWS Cloud Migrations
+                  AWS, Azure &amp; Oracle Cloud
                 </a>
               </li>
               <li>
                 <a href="#projects" className="hover:text-white transition-colors">
-                  Kubernetes and Docker
+                  Kubernetes &amp; Confluence
                 </a>
               </li>
               <li>
                 <a href="#projects" className="hover:text-white transition-colors">
-                  OPNsense and WireGuard
+                  SonicWall, NAT &amp; VPN
                 </a>
               </li>
               <li>
                 <a href="#projects" className="hover:text-white transition-colors">
-                  Hyper-V and Backup
+                  Rapid7 &amp; OSSIM SIEM
                 </a>
               </li>
               <li>
                 <a href="#projects" className="hover:text-white transition-colors">
-                  ESP32 Hardware IoT
+                  AD / DC / GPO &amp; PRTG
                 </a>
               </li>
             </ul>

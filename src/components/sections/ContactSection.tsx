@@ -3,7 +3,7 @@ import { Copy, Check, ArrowUpRight } from 'lucide-react';
 import { portfolioConfig } from '../../data/portfolio.config';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
-import { GithubIcon, LinkedinIcon } from '../ui/Icons';
+import { GithubIcon, LinkedinIcon, YoutubeIcon } from '../ui/Icons';
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard';
 
 interface ContactSectionProps {
@@ -83,7 +83,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onCopySuccess })
               </div>
 
               {/* Social Channels */}
-              <div className="flex items-center gap-100 pt-50">
+              <div className="flex flex-wrap items-center gap-100 pt-50">
                 <a
                   href={portfolioConfig.github}
                   target="_blank"
@@ -103,6 +103,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onCopySuccess })
                   <LinkedinIcon className="w-4 h-4" />
                   <span>LinkedIn</span>
                 </a>
+                {portfolioConfig.youtube && (
+                  <>
+                    <span className="text-[#313131]">·</span>
+                    <a
+                      href={portfolioConfig.youtube}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="caption-3 font-mono text-[#A1A1A1] hover:text-[#FF4E45] flex items-center gap-50 focus:ring-2 focus:ring-white rounded p-25 transition-colors"
+                    >
+                      <YoutubeIcon className="w-4 h-4" />
+                      <span>YouTube ({portfolioConfig.youtubeHandle || '@ITCrow-h6h'})</span>
+                    </a>
+                  </>
+                )}
               </div>
             </div>
 

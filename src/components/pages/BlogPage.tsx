@@ -12,6 +12,7 @@ import {
 import { portfolioConfig } from '../../data/portfolio.config';
 import { BlogPostItem } from '../../types';
 import { YoutubeIcon } from '../ui/Icons';
+import { YouTubeChannelPlayer } from '../ui/YouTubeChannelPlayer';
 
 interface BlogPageProps {
   onBackToHome: () => void;
@@ -59,13 +60,13 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onBackToHome, onSelectArticl
           </div>
 
           <a
-            href="https://youtube.com/@nadithagallella"
+            href={portfolioConfig.youtube || "https://youtube.com/@ITCrow-h6h"}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF0000]/15 hover:bg-[#FF0000]/25 text-[#FF0000] border border-[#FF0000]/40 text-xs font-mono transition-colors"
           >
             <YoutubeIcon className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">YouTube Academy</span>
+            <span className="hidden sm:inline">YouTube ({portfolioConfig.youtubeHandle || "@ITCrow-h6h"})</span>
           </a>
         </div>
       </header>
@@ -85,6 +86,25 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onBackToHome, onSelectArticl
             In-depth documentation of my systems engineering work, YouTube video series on AWS cloud architectures, custom ESP32 hardware revisions, and zero-downtime migration runbooks.
           </p>
         </div>
+
+        {/* Live YouTube Channel Player: IT Crow (@ITCrow-h6h) */}
+        {portfolioConfig.youtubeChannel && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between border-b border-border-subtle pb-3">
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <YoutubeIcon className="w-5 h-5 text-[#FF0000]" />
+                <span>IT Crow — Live YouTube Tutorials ({portfolioConfig.youtubeChannel.handle})</span>
+              </h2>
+              <span className="font-mono text-xs text-[#888888]">
+                {portfolioConfig.youtubeChannel.videos.length} Videos • Auto-Synced Playlist
+              </span>
+            </div>
+
+            <div className="bg-surface-900 border border-border-strong rounded-3xl p-5 sm:p-8 shadow-2xl">
+              <YouTubeChannelPlayer channel={portfolioConfig.youtubeChannel} />
+            </div>
+          </div>
+        )}
 
         {/* Featured Section: Hobby & Pet Project Highlights */}
         <div className="space-y-6">

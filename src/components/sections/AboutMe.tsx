@@ -1,11 +1,12 @@
 import React from 'react';
 import { portfolioConfig } from '../../data/portfolio.config';
 import { Badge } from '../ui/Badge';
-import { Terminal, Cpu, HardDrive, Shield, Check } from 'lucide-react';
+import { Terminal, Cpu, HardDrive, Shield, Check, Award } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 export const AboutMe: React.FC = () => {
   const { ref, isVisible } = useScrollReveal();
+  const certifications = portfolioConfig.certifications || [];
 
   const highlightIcons = [
     <Cpu className="w-5 h-5 text-white" key="1" />,
@@ -109,12 +110,66 @@ export const AboutMe: React.FC = () => {
               </div>
 
               <div className="pt-150 border-t border-border-subtle caption-5 font-mono text-[#717171] flex flex-wrap items-center justify-between gap-2">
-                <span>Scale: 150+ Prod VMs & Multi-Cloud Environments</span>
-                <span>Compliance: SOC 2 | ISO 27001</span>
+                <span>Scale: 150+ Prod VMs & Multi-Cloud</span>
+                <span>Compliance: SOC 2 Best Practices</span>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Certifications & Verified Credentials */}
+        {certifications.length > 0 && (
+          <div className="mt-500 pt-400 border-t border-border-subtle">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-300">
+              <div className="flex items-center gap-100">
+                <Award className="w-5 h-5 text-[#00f0ff]" />
+                <h3 className="title-1 text-white font-semibold">
+                  Certifications &amp; Verified Credentials
+                </h3>
+              </div>
+              <span className="caption-4 font-mono text-[#888888] uppercase tracking-wider">
+                {certifications.length} Industry Certifications
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-200">
+              {certifications.map((cert) => (
+                <div
+                  key={cert.id}
+                  className="bg-surface-850 border border-border-strong hover:border-[#00f0ff]/40 rounded-2xl p-250 flex flex-col items-center text-center gap-200 transition-colors"
+                >
+                  <div className="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center rounded-xl bg-surface-900/60 border border-white/5 p-150">
+                    <img
+                      src={cert.badgeImage}
+                      alt={`${cert.title} badge`}
+                      className="w-full h-full object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <div className="space-y-75">
+                    <span
+                      className="inline-flex items-center gap-1.5 caption-5 font-mono uppercase tracking-wider font-semibold"
+                      style={{ color: cert.accentColor }}
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{ backgroundColor: cert.accentColor }}
+                      />
+                      {cert.issuer}
+                    </span>
+                    <h4 className="title-3 text-white font-semibold leading-snug">
+                      {cert.title}
+                    </h4>
+                    <div className="caption-4 font-mono text-[#888888]">
+                      Issued {cert.date}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

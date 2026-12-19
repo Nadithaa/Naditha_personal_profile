@@ -7,7 +7,6 @@ import {
   ChevronLeft, 
   ChevronRight, 
   ArrowUpRight, 
-  Play, 
   CheckCircle2, 
   Layers,
   BookmarkCheck,
@@ -17,7 +16,6 @@ import { portfolioConfig } from '../../data/portfolio.config';
 import { BlogPostItem } from '../../types';
 import { Badge } from '../ui/Badge';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
-import { YoutubeIcon } from '../ui/Icons';
 
 interface HobbyLabSlideshowProps {
   onOpenArticle: (post: BlogPostItem) => void;
@@ -33,9 +31,8 @@ export const HobbyLabSlideshow: React.FC<HobbyLabSlideshowProps> = ({ onOpenArti
   const [activeEspRevisionIdx, setActiveEspRevisionIdx] = useState<number>(0);
   const [activeMigrationPhaseIdx, setActiveMigrationPhaseIdx] = useState<number>(0);
   const [activeTerminalTabIdx, setActiveTerminalTabIdx] = useState<number>(0);
-  const [activeVideoEpisodeIdx, setActiveVideoEpisodeIdx] = useState<number>(0);
 
-  const petProjects = portfolioConfig.petProjects || [];
+  const petProjects = (portfolioConfig.petProjects || []).filter((p) => p.type !== 'youtube');
 
   const filteredProjects = activeCategory === 'all'
     ? petProjects
@@ -61,8 +58,6 @@ export const HobbyLabSlideshow: React.FC<HobbyLabSlideshowProps> = ({ onOpenArti
   // Map category to icon
   const getCategoryIcon = (type: string) => {
     switch (type) {
-      case 'youtube':
-        return <YoutubeIcon className="w-3.5 h-3.5 text-[#FF0000]" />;
       case 'hardware':
         return <Cpu className="w-3.5 h-3.5 text-[#00f0ff]" />;
       case 'guide':
@@ -75,12 +70,6 @@ export const HobbyLabSlideshow: React.FC<HobbyLabSlideshowProps> = ({ onOpenArti
         return <Layers className="w-3.5 h-3.5 text-[#00f0ff]" />;
     }
   };
-
-  const videoEpisodes = [
-    { title: 'VPC Peering, Transit Gateway & WireGuard Mesh', duration: '24:18', level: 'Advanced' },
-    { title: 'Deploying High-Availability Aurora PostgreSQL Replicas', duration: '18:45', level: 'Intermediate' },
-    { title: 'Hardening IAM Roles & AWS Control Tower Governance', duration: '21:10', level: 'Advanced' },
-  ];
 
   return (
     <section
@@ -108,10 +97,10 @@ export const HobbyLabSlideshow: React.FC<HobbyLabSlideshowProps> = ({ onOpenArti
               <span>PET PROJECTS & HOBBY LAB</span>
             </Badge>
             <h2 className="heading-3 text-white tracking-tight">
-              Hobby Projects, Cloud Academy & Hardware Lab
+              Hobby Projects &amp; Hardware Lab
             </h2>
             <p className="body-3 text-[#A1A1A1]">
-              A creative showcase reel of my weekend engineering projects—spanning YouTube AWS video tutorials, custom ESP32 PCB revisions, step-by-step cloud migration runbooks, and Linux kernel tuning.
+              A dedicated showcase reel of my hands-on weekend engineering projects—spanning custom ESP32 PCB revisions, step-by-step cloud migration runbooks, Linux kernel tuning, and lightweight open-source daemons.
             </p>
           </div>
 
@@ -152,8 +141,7 @@ export const HobbyLabSlideshow: React.FC<HobbyLabSlideshowProps> = ({ onOpenArti
         {/* Category Filter Pills */}
         <div className="flex flex-wrap items-center gap-2 mb-8 overflow-x-auto pb-2 custom-scrollbar">
           {[
-            { id: 'all', label: 'All Projects (5)' },
-            { id: 'youtube', label: 'YouTube AWS Channel', icon: <YoutubeIcon className="w-3.5 h-3.5 text-[#FF0000]" /> },
+            { id: 'all', label: `All Projects (${petProjects.length})` },
             { id: 'hardware', label: 'ESP32 PCB Lab', icon: <Cpu className="w-3.5 h-3.5 text-[#00f0ff]" /> },
             { id: 'guide', label: 'AWS Migration Runbook', icon: <Compass className="w-3.5 h-3.5 text-[#38bdf8]" /> },
             { id: 'sysadmin', label: 'Linux Admin & Tuning', icon: <Terminal className="w-3.5 h-3.5 text-[#34d399]" /> },
@@ -282,83 +270,7 @@ export const HobbyLabSlideshow: React.FC<HobbyLabSlideshowProps> = ({ onOpenArti
 
               {/* Right Column: Custom Interactive Preview Widget tailored to project type */}
               <div className="lg:col-span-7 bg-[#06070a] border border-white/10 rounded-2xl p-5 sm:p-7 shadow-inner overflow-hidden min-h-[420px] flex flex-col justify-between">
-                {/* WIDGET 1: YouTube Video Player Preview Mockup */}
-                {currentProject.type === 'youtube' && currentProject.media.videoPreview && (
-                  <div className="space-y-4">
-                    {/* Video Player Frame Mockup */}
-                    <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-surface-950 border border-white/15 group shadow-2xl">
-                      <div
-                        className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                        style={{
-                          backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.85) 100%), url(${currentProject.media.heroImage})`,
-                        }}
-                      />
-                      {/* Play Button Overlay */}
-                      <a
-                        href={currentProject.media.videoPreview.videoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="absolute inset-0 flex items-center justify-center"
-                      >
-                        <div className="w-16 h-16 rounded-full bg-[#FF0000] text-white flex items-center justify-center shadow-2xl transition-transform duration-300 group-hover:scale-110">
-                          <Play className="w-7 h-7 fill-white ml-1" />
-                        </div>
-                      </a>
-
-                      {/* Video Meta Badges */}
-                      <div className="absolute top-3 left-3 flex items-center gap-2">
-                        <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#FF0000] text-white uppercase tracking-wider flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                          YOUTUBE TECH UPDATE
-                        </span>
-                        <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-black/60 text-white backdrop-blur-md">
-                          {currentProject.media.videoPreview.views}
-                        </span>
-                      </div>
-
-                      <div className="absolute bottom-3 right-3 font-mono text-[11px] px-2 py-0.5 rounded bg-black/80 text-white">
-                        {currentProject.media.videoPreview.duration}
-                      </div>
-
-                      <div className="absolute bottom-3 left-3 right-20 text-left">
-                        <p className="text-sm sm:text-base font-bold text-white tracking-tight line-clamp-1 drop-shadow-md">
-                          {videoEpisodes[activeVideoEpisodeIdx]?.title || currentProject.media.videoPreview.title}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Interactive Episode Selector */}
-                    <div className="space-y-2 pt-2">
-                      <div className="text-xs font-mono text-[#888888] uppercase tracking-wider flex justify-between items-center">
-                        <span>Select Tutorial Video:</span>
-                        <span className="text-[#FF0000] font-bold">Latest AWS Cloud Walkthroughs</span>
-                      </div>
-                      <div className="space-y-1.5">
-                        {videoEpisodes.map((ep, eIdx) => (
-                          <div
-                            key={eIdx}
-                            onClick={() => setActiveVideoEpisodeIdx(eIdx)}
-                            className={`p-2.5 rounded-xl border text-xs font-mono flex items-center justify-between cursor-pointer transition-all ${
-                              activeVideoEpisodeIdx === eIdx
-                                ? 'bg-[#FF0000]/15 border-[#FF0000]/50 text-white'
-                                : 'bg-surface-850/60 border-white/5 text-[#A1A1A1] hover:bg-surface-800'
-                            }`}
-                          >
-                            <div className="flex items-center gap-2 truncate">
-                              <span className="text-[#FF0000] font-bold">0{eIdx + 1}.</span>
-                              <span className="truncate">{ep.title}</span>
-                            </div>
-                            <span className="text-[11px] text-[#888888] shrink-0 ml-2">
-                              {ep.duration}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* WIDGET 2: ESP32 Hardware Lab & Board Revision Gallery */}
+                {/* WIDGET 1: ESP32 Hardware Lab & Board Revision Gallery */}
                 {currentProject.type === 'hardware' && currentProject.media.galleryImages && (
                   <div className="space-y-4">
                     {/* Revision Selector Tabs */}
